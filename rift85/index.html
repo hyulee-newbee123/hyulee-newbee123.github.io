@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#100d22">
+<title>月蚀深渊 · 深渊挑战</title>
+<script id="web-launch">if(/^https?:$/.test(location.protocol)&&location.hostname!=="appassets.androidplatform.net"&&navigator.onLine!==!1&&/MicroMessenger|QQ\/|MQQBrowser|Qzone/i.test(navigator.userAgent)){const a=new URL("./play.html",location.href);a.search=location.search,a.searchParams.set("v","17701"),a.hash=location.hash,location.replace(a.href)}</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20fill%3D%22%23180e29%22%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%2F%3E%3Ccircle%20fill%3D%22%23ffd68a%22%20cx%3D%2230%22%20cy%3D%2234%22%20r%3D%2223%22%2F%3E%3Ccircle%20fill%3D%22%23281634%22%20cx%3D%2236%22%20cy%3D%2229%22%20r%3D%2221%22%2F%3E%3Cpath%20fill%3D%22%23fff1bf%22%20d%3D%22M47%204l3%208%208%203-8%203-3%208-3-8-8-3%208-3z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="game.css?v=17701">
+</head>
+<body>
+<main id="game" aria-label="月蚀深渊">
+  <canvas id="world" aria-label="左半屏按住拖动移动，轻点魔物追击"></canvas>
+  <div class="shade"></div>
+  <div id="hud">
+    <div id="status">
+      <button class="identity" data-act="heroes" aria-label="选择角色"><strong>烬刃</strong> <i>剑士</i><small>切换 ›</small></button>
+      <div class="meter hp"><div></div><span></span></div>
+      <div class="meter mp"><div></div><span></span></div>
+      <button id="portrait" data-act="codex" aria-label="装备图鉴与穿戴"><i class="tile" data-tile="4"></i></button>
+    </div>
+    <button id="stage" data-act="routes" title="选择深渊">
+      <div class="stageName"><em></em><b id="stageName">月蚀圣庭</b><em></em></div>
+      <div id="objective"></div>
+    </button>
+    <div id="tools">
+      <button class="money" data-act="talent" title="金币与深渊天赋"><i class="coin"></i><span id="money"></span></button>
+      <button class="shortcut" data-act="codex" title="装备图鉴 B / C"><i class="tile" data-tile="17"></i>图鉴</button>
+      <button id="cloudSave" class="shortcut" data-act="cloud" title="账号与存档">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M15 36h-2a9 9 0 0 1-1-18 12.5 12.5 0 0 1 24-1A9.5 9.5 0 0 1 35 36h-2"/>
+          <path class="cloudArrow" d="M24 39V21m-7 7 7-7 7 7"/>
+          <path class="cloudCheck" d="m15 29 6 6 12-13"/>
+        </svg><span>存档</span>
+      </button>
+      <button id="pause" data-act="pause" aria-label="暂停与设置" title="暂停与设置 Esc"><i></i><i></i></button>
+    </div>
+    <div id="bossBar"><span>深渊领主 · 苍夜暴君</span><div><i></i></div></div>
+    <div id="pad" aria-label="移动摇杆"><div class="ring"></div><i></i><i></i><i></i><i></i><div class="bearing"></div><b></b></div>
+    <nav>
+      <button data-act="routes">
+        <svg viewBox="0 0 36 36"><path d="M18 2 5 17l13 17 13-17zM18 8l-7 9 7 10 7-10zM18 2v6m0 19v7M0 17h11m14 0h11"/><path d="M18 12l3 5-3 6-3-6z" fill="currentColor"/></svg>深渊</button>
+      <button data-act="talent">
+        <svg viewBox="0 0 36 36"><path d="m18 1 4.5 12L35 17l-12.5 4.5L18 35l-4.5-13.5L1 17l12.5-4zM7 10l-2-6 6 3m14 0 6-3-2 6M7 25l-2 6 6-3m14 0 6 3-2-6"/><circle cx="18" cy="17" r="4" fill="currentColor"/></svg>天赋</button>
+      <button data-act="auto" id="auto">
+        <svg viewBox="0 0 36 36"><path d="M4 16A14 14 0 0 1 29 9l2 3m0-9v9h-9M32 20A14 14 0 0 1 7 27l-2-3m0 9v-9h9" stroke-width="3"/><path d="m15 12 9 6-9 6z" fill="currentColor"/></svg><span>自动战斗</span></button>
+    </nav>
+    <div id="skills">
+      <button class="skill main" data-skill="0" title="烈刃 · 按住连续攻击"><i class="tile" data-tile="0"></i><span></span><kbd>J</kbd></button>
+      <button class="skill rush" data-skill="1" title="霜影突袭"><i class="tile" data-tile="1"></i><span></span><kbd>K</kbd></button>
+      <button class="skill spin" data-skill="2" title="绯红风暴"><i class="tile" data-tile="2"></i><span></span><kbd>L</kbd></button>
+      <button class="skill ult" data-skill="3" title="觉醒 · 天陨裁决"><i class="tile" data-tile="3"></i><span></span><kbd>I</kbd></button>
+      <button class="skill evade" data-skill="4" title="瞬步 · 无敌闪避"><i class="tile" data-tile="5"></i><span></span><kbd>空格</kbd></button>
+    </div>
+  </div>
+  <div id="result" hidden></div>
+  <section id="modal" hidden><article role="dialog" aria-modal="true"></article></section>
+  <div id="notice" role="status"></div>
+</main>
+<section id="loading" aria-label="加载游戏">
+  <div class="eclipse" aria-hidden="true"></div>
+  <h1>月蚀深渊</h1>
+  <div class="loadTrack"><div></div></div>
+  <div class="loadInfo"><small role="status">正在开启深渊</small><b>0%</b></div>
+  <div class="loadActions">
+    <button id="retry" hidden>重新加载</button>
+    <a id="compat" href="./play.html?v=17701">兼容版启动</a>
+  </div>
+</section>
+<script defer src="audio.js?v=17701"></script>
+<script defer src="equipment.js?v=17701"></script>
+<script defer src="battle.js?v=17701"></script>
+<script defer src="render.js?v=17701"></script>
+<script defer src="runner.js?v=17701"></script>
+<script defer src="assets.js?v=17701"></script>
+<script defer src="vendor/supabase.js?v=17701"></script>
+<script defer src="cloud-config.js?v=17701"></script>
+<script defer src="cloud.js?v=17701"></script>
+<script defer src="cloud-menu.js?v=17701"></script>
+<script defer src="menus.js?v=17701"></script>
+<script defer src="controls.js?v=17701"></script>
+</body>
+</html>

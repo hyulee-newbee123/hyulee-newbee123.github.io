@@ -1,0 +1,1 @@
+window.RIFT85_CLOUD={url:"https://ydfrwbpnkmiyniqdxyfi.supabase.co",publishableKey:"sb_publishable_O4BnfLqcl_s7ItgAmcu14w_JqHnFN8l",redirectTo:"https://hyulee-newbee123.github.io/rift85/"};
